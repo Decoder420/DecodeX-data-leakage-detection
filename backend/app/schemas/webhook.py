@@ -1,7 +1,7 @@
 """Webhook Pydantic schemas."""
 
 from typing import List, Optional, Any
-from pydantic import BaseModel, HttpUrl, Field
+from pydantic import BaseModel, ConfigDict, HttpUrl, Field
 
 
 class WebhookCreate(BaseModel):
@@ -24,8 +24,7 @@ class WebhookResponse(BaseModel):
     last_dispatched_at: Optional[Any]
     created_at: Any
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class WebhookDeliveryResponse(BaseModel):
@@ -37,5 +36,4 @@ class WebhookDeliveryResponse(BaseModel):
     success: bool
     dispatched_at: Any
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

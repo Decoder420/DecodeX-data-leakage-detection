@@ -1,7 +1,7 @@
 """Dataset Pydantic schemas."""
 
 from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime, timezone
 
 
@@ -31,8 +31,7 @@ class DatasetResponse(DatasetBase):
     columns: List[str]
     created_at: Any
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class DatasetDetailResponse(DatasetResponse):

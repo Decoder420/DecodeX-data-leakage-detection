@@ -1,7 +1,7 @@
 """Agent & Vendor Pydantic schemas."""
 
 from typing import Optional, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class AgentBase(BaseModel):
@@ -31,5 +31,4 @@ class AgentResponse(AgentBase):
     is_active: bool
     created_at: Any
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
